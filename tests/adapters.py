@@ -9,7 +9,7 @@ from torch.utils.data import Dataset
 from transformers import PreTrainedTokenizerBase 
 from cs336_alignment.hw4_grpo.grpo_utils import tokenize_prompt_and_output, get_response_log_probs, compute_rollout_rewards, compute_group_normalized_rewards, \
 compute_policy_gradient_loss, aggregate_loss_across_microbatch, grpo_train_step 
-from cs336_alignment.supplement_rlhf_safety.data_utils import parse_mmlu_response, parse_gsm8k_response
+from cs336_alignment.supplement_rlhf_safety.data_utils import parse_mmlu_response, parse_gsm8k_response, Dataset
 
 
 def run_tokenize_prompt_and_output(
@@ -367,7 +367,8 @@ def get_packed_sft_dataset(
         with keys "input_ids" and "labels" (both tensors of shape (seq_length, )).
         "input_ids" contains the token IDs for the language modeling inputs, and "labels" contains
         the token IDs for the language modeling labels.
-    """
+    """ 
+    return Dataset(tokenizer, dataset_path, seq_length, shuffle)
     raise NotImplementedError
 
 

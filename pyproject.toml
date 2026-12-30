@@ -18,6 +18,7 @@ dependencies = [
     "ipykernel>=7.4.0",
     "huggingface-hub>=1.13.0",
     "hf-transfer>=0.1.9",
+    "omegaconf>=2.4.0",
 ]
 
 [project.optional-dependencies]
