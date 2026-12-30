@@ -1,0 +1,24 @@
+model:
+  model_name_or_path: "Qwen3-1.7B"
+  use_flash_attn: bool = True
+
+path:    
+  train_path: "data/safety_augmented_ultrachat_200k_single_turn/train.jsonl"
+  val_path: "safety_augmented_ultrachat_200k_single_turn/test.jsonl"
+  
+train:
+  seq_length: int = 512 #每个样本的最大长度，超过这个长度就切分成多个样本。
+  per_device_batch_size: int = 2 #
+  gradient_accumulation_steps: int = 16
+  learning_rate: float = 2e-5
+  weight_decay: float = 0.01
+  warmup_ratio: float = 0.03
+  seed: int = 42
+
+log: 
+  log_interval: int = 10
+  eval_interval: int = 200
+  save_interval: int = 500
+  metrics_file: str = "metrics.jsonl"
+  save_best: bool = True
+  save_final: bool = True
